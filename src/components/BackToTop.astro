@@ -1,0 +1,33 @@
+---
+
+---
+
+<button
+  id="back-to-top"
+  class="pointer-events-none fixed right-6 bottom-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 opacity-0 backdrop-blur-sm transition-all duration-300 hover:border-[#d4af37]/50 hover:bg-[#d4af37]/20 sm:right-8 sm:bottom-8 sm:h-12 sm:w-12"
+  aria-label="Volver arriba"
+>
+  <svg class="h-5 w-5 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"
+    ></path>
+  </svg>
+</button>
+
+<script>
+  const btn = document.getElementById('back-to-top');
+  if (btn) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        btn.classList.remove('opacity-0', 'pointer-events-none');
+        btn.classList.add('opacity-100', 'pointer-events-auto');
+      } else {
+        btn.classList.remove('opacity-100', 'pointer-events-auto');
+        btn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+</script>

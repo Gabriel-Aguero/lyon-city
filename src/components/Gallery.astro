@@ -1,0 +1,286 @@
+---
+const images = [
+  { alt: 'Entrenamiento en cancha', category: 'Entrenamiento' },
+  { alt: 'Partido oficial', category: 'Partidos' },
+  { alt: 'Equipo celebrando', category: 'Celebraciones' },
+  { alt: 'Instalaciones del club', category: 'Instalaciones' },
+  { alt: 'Pre-temporada', category: 'Entrenamiento' },
+  { alt: 'Final del campeonato', category: 'Partidos' },
+];
+const categories = ['Todos', 'Entrenamiento', 'Partidos', 'Celebraciones', 'Instalaciones'];
+---
+
+<section id="gallery" class="relative overflow-hidden bg-[#080d18] py-24 sm:py-32">
+  <!-- Glow decorativo -->
+  <div
+    class="pointer-events-none absolute top-1/2 left-0 h-125 w-125 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,61,122,0.08)_0%,transparent_70%)]"
+  >
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-16 text-center sm:mb-20">
+      <span
+        class="reveal reveal-scale border-lyon-gold/20 bg-lyon-gold/5 text-lyon-gold mb-5 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-[0.2em] uppercase"
+      >
+        <span class="bg-lyon-gold h-1.5 w-1.5 rounded-full"></span>
+        Galería
+      </span>
+      <h2
+        class="reveal reveal-up font-display mb-5 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl"
+      >
+        Momentos Inolvidables
+      </h2>
+      <p
+        class="reveal reveal-up reveal-delay-1 mx-auto max-w-xl text-base text-white/50 sm:text-lg"
+      >
+        Revive los mejores instantes de nuestro equipo en cancha y fuera de ella
+      </p>
+      <div
+        class="reveal reveal-up reveal-delay-2 bg-lyon-gold mx-auto mt-6 h-0.5 w-16 rounded-full"
+      >
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="reveal reveal-up mb-12 flex flex-wrap justify-center gap-2">
+      {
+        categories.map((cat) => (
+          <button
+            class={
+              'gallery-filter rounded-xl px-5 py-2.5 text-sm font-medium transition-all duration-300 ' +
+              (cat === 'Todos'
+                ? 'active border-lyon-gold/40 bg-lyon-gold/10 text-lyon-gold border'
+                : 'hover:border-lyon-gold/30 hover:text-lyon-gold/80 border border-white bg-white text-white/50')
+            }
+            data-filter={cat === 'Todos' ? 'all' : cat}
+          >
+            {cat}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" id="gallery-grid">
+      {
+        images.map((img, index) => (
+          <div
+            class="gallery-item group reveal reveal-scale hover:border-lyon-gold/20 relative aspect-4/3 cursor-pointer overflow-hidden rounded-2xl border border-white bg-[#0d1525] transition-all duration-500"
+            style={'animation-delay: ' + index * 0.1 + 's'}
+            data-category={img.category}
+            data-index={index}
+          >
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(0,61,122,0.15),transparent_70%)]" />
+            <div class="absolute inset-0 flex items-center justify-center">
+              <svg
+                class="text-lyon-gold/15 h-14 w-14"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1"
+                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <div class="absolute inset-0 bg-linear-to-t from-[#0a0f1c]/90 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div class="absolute right-0 bottom-0 left-0 translate-y-4 p-5 transition-all duration-500 ease-out group-hover:translate-y-0">
+              <span class="border-lyon-gold/30 bg-lyon-gold/10 text-lyon-gold mb-2 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.65rem] font-semibold tracking-wider uppercase">
+                {img.category}
+              </span>
+              <h3 class="text-sm font-semibold text-white">{img.alt}</h3>
+            </div>
+            <div class="absolute top-4 right-4 flex h-9 w-9 scale-75 items-center justify-center rounded-full border border-white/10 bg-white/5 opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:scale-100 group-hover:opacity-100">
+              <svg
+                class="h-4 w-4 text-white/70"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"
+                />
+              </svg>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div
+    id="gallery-lightbox"
+    class="fixed inset-0 z-100 hidden items-center justify-center bg-[#0a0f1c]/95 p-4 backdrop-blur-sm"
+    onclick="closeLightbox(event)"
+  >
+    <button
+      class="absolute top-5 right-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition-colors hover:bg-white/10"
+      onclick="closeLightbox()"
+      aria-label="Cerrar"
+    >
+      <svg class="h-5 w-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+    <button
+      id="lightbox-prev"
+      class="absolute left-4 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition-colors hover:bg-white/10 sm:left-8"
+      aria-label="Anterior"
+    >
+      <svg class="h-5 w-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"
+        ></path>
+      </svg>
+    </button>
+    <button
+      id="lightbox-next"
+      class="absolute right-4 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition-colors hover:bg-white/10 sm:right-8"
+      aria-label="Siguiente"
+    >
+      <svg class="h-5 w-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"
+        ></path>
+      </svg>
+    </button>
+
+    <div
+      id="lightbox-content"
+      class="w-full max-w-4xl overflow-hidden rounded-2xl border border-white shadow-2xl"
+    >
+      <div class="flex aspect-16/10 items-center justify-center bg-[#0d1525]">
+        <div class="text-center">
+          <svg
+            class="text-lyon-gold/15 mx-auto mb-4 h-20 w-20"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1"
+              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+            ></path>
+          </svg>
+          <p class="text-sm text-white/30">Vista previa de imagen</p>
+        </div>
+      </div>
+    </div>
+    <div
+      id="lightbox-caption"
+      class="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium tracking-wide text-white/50 backdrop-blur-sm"
+    >
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLElement>('.gallery-filter');
+  const galleryItems = document.querySelectorAll<HTMLElement>('.gallery-item');
+  const lightbox = document.getElementById('gallery-lightbox') as HTMLElement | null;
+  const lightboxCaption = document.getElementById('lightbox-caption') as HTMLElement | null;
+  const prevBtn = document.getElementById('lightbox-prev') as HTMLElement | null;
+  const nextBtn = document.getElementById('lightbox-next') as HTMLElement | null;
+  let currentIndex = 0;
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      filterButtons.forEach((btn) => {
+        btn.classList.remove('active', 'border-lyon-gold/40', 'bg-lyon-gold/10', 'text-lyon-gold');
+        btn.classList.add('border-white/[0.08]', 'bg-white/[0.03]', 'text-white/50');
+      });
+      button.classList.add('active', 'border-lyon-gold/40', 'bg-lyon-gold/10', 'text-lyon-gold');
+      button.classList.remove('border-white/[0.08]', 'bg-white/[0.03]', 'text-white/50');
+
+      const filter = button.getAttribute('data-filter');
+      galleryItems.forEach((item, i) => {
+        const match = filter === 'all' || item.getAttribute('data-category') === filter;
+        if (match) {
+          item.style.display = 'block';
+          item.style.animation = 'none';
+          item.offsetHeight;
+          item.style.animation = `fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards`;
+          item.style.animationDelay = i * 0.06 + 's';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  function openLightbox(index: number) {
+    const visibleItems = Array.from(galleryItems).filter(
+      (item) => (item as HTMLElement).style.display !== 'none'
+    );
+    currentIndex = Math.min(index, visibleItems.length - 1);
+    if (visibleItems.length === 0) return;
+    lightbox!.classList.remove('hidden');
+    lightbox!.classList.add('flex');
+    requestAnimationFrame(() => {
+      (lightbox as HTMLElement).style.opacity = '0';
+      requestAnimationFrame(() => {
+        (lightbox as HTMLElement).style.transition = 'opacity 0.3s ease';
+        (lightbox as HTMLElement).style.opacity = '1';
+      });
+    });
+    updateLightbox();
+  }
+
+  function closeLightbox(e?: Event) {
+    if (e && e.target !== e.currentTarget) return;
+    (lightbox as HTMLElement).style.transition = 'opacity 0.25s ease';
+    (lightbox as HTMLElement).style.opacity = '0';
+    setTimeout(() => {
+      lightbox!.classList.add('hidden');
+      lightbox!.classList.remove('flex');
+    }, 250);
+  }
+
+  function updateLightbox() {
+    const visibleItems = Array.from(galleryItems).filter(
+      (item) => (item as HTMLElement).style.display !== 'none'
+    );
+    if (visibleItems.length === 0) return;
+    const item = visibleItems[currentIndex];
+    const category = item.getAttribute('data-category');
+    const alt = item.querySelector('h3')?.textContent || 'Imagen';
+    lightboxCaption!.textContent = `${category} — ${alt}`;
+  }
+
+  galleryItems.forEach((item, index) => item.addEventListener('click', () => openLightbox(index)));
+
+  if (prevBtn && nextBtn) {
+    [prevBtn, nextBtn].forEach((btn, isNext) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const visibleItems = Array.from(galleryItems).filter(
+          (item) => (item as HTMLElement).style.display !== 'none'
+        );
+        currentIndex = isNext
+          ? (currentIndex + 1) % visibleItems.length
+          : (currentIndex - 1 + visibleItems.length) % visibleItems.length;
+        updateLightbox();
+      });
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox?.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') prevBtn?.click();
+      if (e.key === 'ArrowRight') nextBtn?.click();
+    }
+  });
+</script>

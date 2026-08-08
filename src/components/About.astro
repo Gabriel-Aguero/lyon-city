@@ -1,0 +1,164 @@
+---
+const stats = [
+  { value: '150+', label: 'Jugadores activos' },
+  { value: '12', label: 'Categorías' },
+  { value: '8', label: 'Años de trayectoria' },
+  { value: '35+', label: 'Partidos por temporada' },
+];
+
+const values = [
+  {
+    title: 'Disciplina',
+    description:
+      'La base del éxito. Entrenamos con rigor y constancia para alcanzar la excelencia.',
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
+  {
+    title: 'Respeto',
+    description:
+      'En la cancha y fuera de ella. Valoramos a cada jugador, rival y compañero de equipo.',
+    icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
+  },
+  {
+    title: 'Pasión',
+    description: 'El motor que nos mueve. Amamos el fútbol y lo demostramos en cada entrenamiento.',
+    icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
+  },
+  {
+    title: 'Trabajo en equipo',
+    description:
+      'Solo juntos podemos lograr grandes objetivos. El éxito colectivo supera al individual.',
+    icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
+  },
+];
+---
+
+<section id="about" class="relative overflow-hidden bg-[#0a0f1c] py-24 sm:py-32">
+  <!-- Glow decorativo -->
+  <div
+    class="pointer-events-none absolute top-0 left-1/2 h-150 w-150 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,61,122,0.12)_0%,transparent_70%)]"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute right-0 bottom-0 h-150 w-150 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.06)_0%,transparent_70%)]"
+  >
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-16 text-center sm:mb-20">
+      <span
+        class="reveal reveal-scale border-lyon-gold/20 bg-lyon-gold/5 text-lyon-gold mb-5 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-[0.2em] uppercase"
+      >
+        <span class="bg-lyon-gold h-1.5 w-1.5 rounded-full"></span>
+        Sobre Nosotros
+      </span>
+      <h2
+        class="reveal reveal-up font-display mb-5 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl"
+      >
+        Más que un club
+      </h2>
+      <p
+        class="reveal reveal-up reveal-delay-1 mx-auto max-w-xl text-base text-white/50 sm:text-lg"
+      >
+        Formamos grandes personas a través del fútbol. Pasión, disciplina y compromiso desde 2016.
+      </p>
+      <div
+        class="reveal reveal-up reveal-delay-2 bg-lyon-gold mx-auto mt-6 h-0.5 w-16 rounded-full"
+      >
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="reveal reveal-up mb-20 grid grid-cols-2 gap-6 sm:grid-cols-4">
+      {
+        stats.map((stat, i) => (
+          <div class="group text-center">
+            <div class="bg-lyon-gold/40 group-hover:bg-lyon-gold mx-auto mb-3 h-px w-8 transition-all duration-300 group-hover:w-12" />
+            <div class="text-gradient-gold text-3xl font-black tracking-tight sm:text-4xl">
+              {stat.value}
+            </div>
+            <div class="mt-1 text-xs tracking-wider text-white/40 uppercase sm:text-sm">
+              {stat.label}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Historia -->
+    <div class="reveal reveal-up mb-20 grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h3 class="font-display mb-4 text-2xl font-bold text-white sm:text-3xl">
+          Nuestra historia
+        </h3>
+        <div class="bg-lyon-gold/50 mb-6 h-px w-12"></div>
+        <p class="mb-4 leading-relaxed text-white/60">
+          Lyon City nació en 2026 con la visión de crear más que un equipo de fútbol. Queríamos
+          construir una comunidad donde los jóvenes pudieran desarrollarse como deportistas y como
+          personas.
+        </p>
+        <p class="leading-relaxed text-white/60">
+          Desde entonces, hemos crecido hasta contar con más de 150 jugadores activos en 12
+          categorías, manteniendo siempre nuestros valores fundacionales de disciplina, respeto y
+          pasión por el juego.
+        </p>
+      </div>
+      <div
+        class="relative flex aspect-4/3 items-center justify-center overflow-hidden rounded-2xl border border-white bg-[#0d1525]"
+      >
+        <div
+          class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(0,61,122,0.2),transparent_70%)]"
+        >
+        </div>
+        <div class="relative text-center">
+          <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center">
+            <!-- <span class="text-3xl">🦁</span> -->
+            <img
+              src="/lyon-city.webp"
+              alt="Logo"
+              class="absolute h-32 w-32 rounded-full opacity-20"
+            />
+          </div>
+          <p class="font-display text-xl font-bold text-white">Lyon City</p>
+          <p class="text-lyon-gold/60 text-xs tracking-[0.3em] uppercase">Est. 2026</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Valores -->
+    <div>
+      <div class="mb-12 text-center">
+        <h3 class="font-display mb-3 text-2xl font-bold text-white sm:text-3xl">
+          Nuestros valores
+        </h3>
+        <div class="bg-lyon-gold/50 mx-auto h-px w-12"></div>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          values.map((value, i) => (
+            <div class="reveal reveal-up group bg-lyon-gold/70 rounded-2xl border p-6 transition-all duration-300 hover:bg-[rgba(59,130,246,0.15)]">
+              <div class="border-lyon-gold bg-lyon-gold-dark group-hover:border-lyon-gold/30 group-hover:bg-lyon-gold/10 mb-4 flex h-11 w-11 items-center justify-center rounded-xl border transition-colors duration-300">
+                <svg
+                  class="group-hover:text-lyon-white h-5 w-5 text-white transition-colors duration-300"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d={value.icon}
+                  />
+                </svg>
+              </div>
+              <h4 class="mb-2 text-sm font-bold text-white">{value.title}</h4>
+              <p class="text-xs leading-relaxed font-semibold text-white/60">{value.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

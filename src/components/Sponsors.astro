@@ -1,0 +1,170 @@
+---
+const sponsors = [
+  { name: 'Patrocinador 1', tier: 'gold' },
+  { name: 'Patrocinador 2', tier: 'gold' },
+  { name: 'Patrocinador 3', tier: 'silver' },
+  { name: 'Patrocinador 4', tier: 'silver' },
+  { name: 'Patrocinador 5', tier: 'silver' },
+  { name: 'Patrocinador 6', tier: 'bronze' },
+  { name: 'Patrocinador 7', tier: 'bronze' },
+  { name: 'Patrocinador 8', tier: 'bronze' },
+];
+---
+
+<section id="sponsors" class="relative overflow-hidden bg-[#080d18] py-24 sm:py-32">
+  <!-- Glow decorativo -->
+  <div
+    class="pointer-events-none absolute top-1/2 right-0 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.05)_0%,transparent_70%)]"
+  >
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-16 text-center sm:mb-20">
+      <span
+        class="reveal reveal-scale mb-5 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/20 bg-[#d4af37]/5 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-[#d4af37] uppercase"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-[#d4af37]"></span>
+        Sponsors
+      </span>
+      <h2
+        class="reveal reveal-up font-display mb-5 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl"
+      >
+        Nuestros Aliados
+      </h2>
+      <p
+        class="reveal reveal-up reveal-delay-1 mx-auto max-w-xl text-base text-white/50 sm:text-lg"
+      >
+        Empresas que confían en nuestro proyecto y nos acompañan en cada paso
+      </p>
+      <div
+        class="reveal reveal-up reveal-delay-2 mx-auto mt-6 h-0.5 w-16 rounded-full bg-[#d4af37]"
+      >
+      </div>
+    </div>
+
+    <!-- Gold -->
+    <div class="mb-14">
+      <h3
+        class="mb-6 text-center text-xs font-semibold tracking-[0.25em] text-[#d4af37]/70 uppercase"
+      >
+        Gold
+      </h3>
+      <div class="grid grid-cols-2 gap-5 md:grid-cols-4">
+        {
+          sponsors
+            .filter((s) => s.tier === 'gold')
+            .map((sponsor, i) => (
+              <div
+                class="reveal reveal-up group flex aspect-video items-center justify-center rounded-2xl border border-[#d4af37]/15 bg-[#d4af37]/[0.03] p-8 transition-all duration-300 hover:border-[#d4af37]/30 hover:bg-[#d4af37]/[0.06]"
+                style={'animation-delay: ' + i * 0.1 + 's'}
+              >
+                <div class="text-center">
+                  <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-xl border border-[#d4af37]/20 bg-[#d4af37]/5 transition-colors duration-300 group-hover:border-[#d4af37]/30 group-hover:bg-[#d4af37]/10">
+                    <svg
+                      class="h-6 w-6 text-[#d4af37]/60 transition-colors duration-300 group-hover:text-[#d4af37]/80"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.5"
+                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm font-semibold text-white/80">{sponsor.name}</span>
+                </div>
+              </div>
+            ))
+        }
+      </div>
+    </div>
+
+    <!-- Silver -->
+    <div class="mb-14">
+      <h3 class="mb-6 text-center text-xs font-semibold tracking-[0.25em] text-white/30 uppercase">
+        Silver
+      </h3>
+      <div class="grid grid-cols-2 gap-5 md:grid-cols-3">
+        {
+          sponsors
+            .filter((s) => s.tier === 'silver')
+            .map((sponsor, i) => (
+              <div
+                class="reveal reveal-up group flex aspect-video items-center justify-center rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 transition-all duration-300 hover:border-white/10 hover:bg-white/[0.04]"
+                style={'animation-delay: ' + i * 0.1 + 's'}
+              >
+                <div class="text-center">
+                  <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03]">
+                    <svg
+                      class="h-5 w-5 text-white/30"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.5"
+                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm font-medium text-white/50">{sponsor.name}</span>
+                </div>
+              </div>
+            ))
+        }
+      </div>
+    </div>
+
+    <!-- Bronze -->
+    <div class="mb-14">
+      <h3 class="mb-6 text-center text-xs font-semibold tracking-[0.25em] text-white/20 uppercase">
+        Bronze
+      </h3>
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+        {
+          sponsors
+            .filter((s) => s.tier === 'bronze')
+            .map((sponsor, i) => (
+              <div
+                class="reveal reveal-up flex items-center justify-center rounded-xl border border-white/[0.04] bg-white/[0.01] p-4 transition-all duration-300 hover:border-white/8 hover:bg-white/[0.03]"
+                style={'animation-delay: ' + i * 0.08 + 's'}
+              >
+                <span class="text-sm font-medium text-white/35">{sponsor.name}</span>
+              </div>
+            ))
+        }
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="reveal reveal-up mt-14 text-center">
+      <p class="mb-5 text-sm text-white/30">
+        ¿Quieres ser parte de nuestro equipo de patrocinadores?
+      </p>
+      <a
+        href="#contact"
+        class="group inline-flex items-center gap-2 rounded-xl border border-[#d4af37]/30 bg-[#d4af37]/10 px-6 py-3 text-sm font-semibold text-[#d4af37] transition-all duration-300 hover:border-[#d4af37]/50 hover:bg-[#d4af37]/15"
+      >
+        <span>Contacta con nosotros</span>
+        <svg
+          class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

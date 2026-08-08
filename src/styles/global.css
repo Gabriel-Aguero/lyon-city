@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-lyon-blue: #003d7a;
+  --color-lyon-blue-dark: #002850;
+  --color-lyon-blue-light: #0057b3;
+  --color-lyon-gold: #d4af37;
+  --color-lyon-gold-light: #e8c84a;
+  --color-lyon-gold-dark: #b8961f;
+  --color-lyon-light: #f5f5f5;
+  --color-lyon-white: #ffffff;
+  --color-lyon-dark: #0a0a0a;
+  --color-lyon-gray: #1a1a2e;
+}
+
+/* Animaciones personalizadas */
+@keyframes scroll-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-wheel {
+  animation: scroll-wheel 1.8s ease-in-out infinite;
+}

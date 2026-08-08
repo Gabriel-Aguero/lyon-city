@@ -1,0 +1,402 @@
+---
+
+---
+
+<!-- NAVBAR -->
+<nav
+  class="fixed top-0 left-0 z-50 w-full transition-all duration-300 ease-[cubic-bezier(0.2,0.9,0.4,1.1)]"
+  id="navbar"
+>
+  <div
+    id="navContainer"
+    class="border-b border-[rgba(59,130,246,0.25)] bg-[rgba(10,20,40,0.92)] backdrop-blur-md transition-all duration-300 ease-linear"
+  >
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-8">
+      <!-- Logo -->
+      <a
+        href="/"
+        class="flex items-center gap-3 transition-transform duration-200 hover:scale-[1.02]"
+      >
+        <div class="flex h-11 w-11 items-center justify-center rounded-full">
+          <img src="/lyon-city.webp" alt="Logo" class="h-full w-full" />
+        </div>
+        <div class="flex flex-col">
+          <span class="text-[1.3rem] leading-tight font-extrabold text-white">Lyon City</span>
+          <!-- <span class="text-[0.7rem] font-medium tracking-[2px] text-[#60a5fa] uppercase">
+            International
+          </span> -->
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="items-center gap-2" id="desktopMenu">
+        <a
+          href="#home"
+          class="nav-link active text-md active:bg-lyon-gold-light bg-lyon-gold-dark relative rounded-[40px] px-4 py-2 font-medium text-white transition-all duration-200 hover:bg-[rgba(59,130,246,0.15)] hover:text-white"
+          data-section="home">Inicio</a
+        >
+        <a
+          href="#about"
+          class="nav-link text-md bg-lyon-gold-dark hover:bg-lyon-gold-light relative rounded-[40px] px-4 py-2 font-medium text-white transition-all duration-200 hover:text-white"
+          data-section="about">Sobre Nosotros</a
+        >
+        <a
+          href="#gallery"
+          class="nav-link text-md bg-lyon-gold-dark hover:bg-lyon-gold-light relative rounded-[40px] px-4 py-2 font-medium text-white transition-all duration-200 hover:text-white"
+          data-section="gallery">Galería</a
+        >
+        <a
+          href="#testimonials"
+          class="nav-link text-md bg-lyon-gold-dark hover:bg-lyon-gold-light relative rounded-[40px] px-4 py-2 font-medium text-white transition-all duration-200 hover:text-white"
+          data-section="testimonials">Testimonios</a
+        >
+        <a
+          href="#sponsors"
+          class="nav-link text-md bg-lyon-gold-dark hover:bg-lyon-gold-light relative rounded-[40px] px-4 py-2 font-medium text-white transition-all duration-200 hover:text-white"
+          data-section="sponsors">Sponsors</a
+        >
+        <a
+          href="#contact"
+          class="btn-contact ml-3 inline-flex items-center gap-1.5 rounded-[40px] bg-linear-to-br from-[#2563eb] to-[#1e40af] px-6 py-[0.55rem] text-[0.9rem] font-semibold text-white shadow-[0_5px_12px_rgba(37,99,235,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(37,99,235,0.4)]"
+          >Contacto ✨</a
+        >
+      </div>
+
+      <!-- Hamburguesa Movil -->
+      <div
+        class="menu-toggle flex h-11 w-11 cursor-pointer items-center justify-center rounded-[40px] border border-[rgba(59,130,246,0.4)] bg-[rgba(37,99,235,0.2)] transition-all duration-200 hover:bg-[rgba(59,130,246,0.3)] md:hidden"
+        id="menuToggle"
+      >
+        <div class="flex w-6 flex-col gap-1.5" id="hamburgerIcon">
+          <span class="block h-0.5 w-full rounded bg-white transition-all duration-300"></span>
+          <span class="block h-0.5 w-full rounded bg-white transition-all duration-300"></span>
+          <span class="block h-0.5 w-full rounded bg-white transition-all duration-300"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de progreso scroll -->
+    <div class="absolute bottom-0 left-0 h-0.75 w-full bg-[rgba(59,130,246,0.2)]">
+      <div
+        id="scrollProgress"
+        class="linear h-full w-0 bg-linear-to-r from-[#3b82f6] to-[#a5f3fc] transition-[width] duration-120"
+      >
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE FULLSCREEN MENU -->
+<div
+  id="mobileFullMenu"
+  class="fixed inset-0 z-999 flex flex-col items-center justify-center bg-[rgba(32,32,32,0.32)] backdrop-blur-xl"
+  style="visibility: hidden; transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.2,0.9,0.4,1.1), visibility 0.4s;"
+>
+  <div
+    class="border-lyon-gold/40 text-lyon-gold hover:bg-lyon-gold/10 absolute top-7 right-7 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border text-xl transition-all duration-200 hover:rotate-90"
+    id="closeMobileMenu"
+  >
+    ✕
+  </div>
+  <div class="flex w-70 flex-col items-center gap-5">
+    <a
+      href="#home"
+      class="mobile-nav-link border-lyon-gold/30 hover:border-lyon-gold/60 hover:bg-lyon-gold/10 flex h-12 w-full items-center justify-center rounded-xl border text-center text-[1.05rem] font-medium text-white transition-all duration-200"
+      data-mobile-section="home">Inicio</a
+    >
+    <a
+      href="#about"
+      class="mobile-nav-link border-lyon-gold/30 hover:border-lyon-gold/60 hover:bg-lyon-gold/10 flex h-12 w-full items-center justify-center rounded-xl border text-center text-[1.05rem] font-medium text-white transition-all duration-200"
+      data-mobile-section="about">Sobre Nosotros</a
+    >
+    <a
+      href="#gallery"
+      class="mobile-nav-link border-lyon-gold/30 hover:border-lyon-gold/60 hover:bg-lyon-gold/10 flex h-12 w-full items-center justify-center rounded-xl border text-center text-[1.05rem] font-medium text-white transition-all duration-200"
+      data-mobile-section="gallery">Galería</a
+    >
+    <a
+      href="#testimonials"
+      class="mobile-nav-link border-lyon-gold/30 hover:border-lyon-gold/60 hover:bg-lyon-gold/10 flex h-12 w-full items-center justify-center rounded-xl border text-center text-[1.05rem] font-medium text-white transition-all duration-200"
+      data-mobile-section="testimonials">Testimonios</a
+    >
+    <a
+      href="#sponsors"
+      class="mobile-nav-link border-lyon-gold/30 hover:border-lyon-gold/60 hover:bg-lyon-gold/10 flex h-12 w-full items-center justify-center rounded-xl border text-center text-[1.05rem] font-medium text-white transition-all duration-200"
+      data-mobile-section="sponsors">Sponsors</a
+    >
+    <a
+      href="#contact"
+      class="bg-lyon-gold hover:bg-lyon-gold/10 mt-2 flex h-12 w-full items-center justify-center rounded-xl text-center text-[1.05rem] font-semibold text-[#0a0f1c] transition-all duration-200"
+      >Contacto Directo</a
+    >
+  </div>
+</div>
+
+<style is:global>
+  /* Navbar scrolled - background mas oscuro */
+  .navbar-scrolled > div {
+    background: rgba(5, 12, 24, 0.96) !important;
+    backdrop-filter: blur(16px) !important;
+    border-bottom-color: rgba(59, 130, 246, 0.5) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Active nav link - indicador */
+  .nav-link.active {
+    color: #60a5fa !important;
+    background: rgba(59, 130, 246, 0.1) !important;
+  }
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 1rem;
+    right: 1rem;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    border-radius: 2px;
+  }
+
+  /* Mobile active link */
+  .mobile-nav-link.active {
+    color: #0a0f1c !important;
+    background: #d4af37 !important;
+    border-color: #d4af37 !important;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    #desktopMenu {
+      display: none !important;
+    }
+    #menuToggle {
+      display: flex !important;
+    }
+  }
+  @media (min-width: 769px) {
+    #menuToggle {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const navbar = document.getElementById('navbar');
+    const navContainer = document.getElementById('navContainer');
+    const progressBar = document.getElementById('scrollProgress');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileFullMenu');
+    const closeMobileBtn = document.getElementById('closeMobileMenu');
+    const hamburgerSpans = document.querySelectorAll('#hamburgerIcon span');
+
+    const desktopLinks = document.querySelectorAll('.nav-link');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    const allSectionsIds = ['home', 'about', 'gallery', 'testimonials', 'sponsors', 'contact'];
+
+    let menuOpen = false;
+
+    function updateScrollProgress() {
+      const winScroll = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      if (progressBar) progressBar.style.width = scrolled + '%';
+
+      if (winScroll > 20) {
+        navbar?.classList.add('navbar-scrolled');
+      } else {
+        navbar?.classList.remove('navbar-scrolled');
+      }
+    }
+
+    function updateActiveSection() {
+      let current = '';
+      const scrollPosition = window.scrollY + 100;
+
+      for (let id of allSectionsIds) {
+        const section = document.getElementById(id);
+        if (section) {
+          const offsetTop = section.offsetTop;
+          const offsetBottom = offsetTop + section.offsetHeight;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetBottom) {
+            current = id;
+            break;
+          }
+        }
+      }
+
+      if (
+        !current &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50
+      ) {
+        current = 'contact';
+      }
+      if (!current) current = 'home';
+
+      desktopLinks.forEach((link) => {
+        const section = link.getAttribute('data-section');
+        if (section === current) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      mobileLinks.forEach((link) => {
+        const section = link.getAttribute('data-mobile-section');
+        if (section === current) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+
+    function smoothScrollToTarget(targetId) {
+      if (targetId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const targetElement = document.getElementById(targetId);
+      if (!targetElement) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const navbarHeight = navbar?.offsetHeight;
+      const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+      const offsetPosition = elementPosition - navbarHeight;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth',
+      });
+    }
+
+    function closeMobileFullMenu() {
+      if (!mobileMenu) return;
+      menuOpen = false;
+      mobileMenu.style.visibility = 'hidden';
+      mobileMenu.style.transform = 'translateX(-100%)';
+      hamburgerSpans.forEach((span) => {
+        (span as HTMLElement).style.transform = '';
+        (span as HTMLElement).style.opacity = '';
+      });
+      document.body.style.overflow = '';
+    }
+
+    function openMobileFullMenu() {
+      if (!mobileMenu) return;
+      menuOpen = true;
+      mobileMenu.style.visibility = 'visible';
+      mobileMenu.style.transform = 'translateX(0)';
+      document.body.style.overflow = 'hidden';
+      if (hamburgerSpans.length === 3) {
+        (hamburgerSpans[0] as HTMLElement).style.transform = 'rotate(45deg) translate(5px, 6px)';
+        (hamburgerSpans[1] as HTMLElement).style.opacity = '0';
+        (hamburgerSpans[2] as HTMLElement).style.transform = 'rotate(-45deg) translate(5px, -6px)';
+      }
+    }
+
+    function toggleMobileMenu() {
+      if (menuOpen) {
+        closeMobileFullMenu();
+      } else {
+        openMobileFullMenu();
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      requestAnimationFrame(() => {
+        updateScrollProgress();
+        updateActiveSection();
+      });
+    });
+
+    if (menuToggle) {
+      menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileMenu();
+      });
+    }
+
+    if (closeMobileBtn) {
+      closeMobileBtn.addEventListener('click', () => {
+        closeMobileFullMenu();
+      });
+    }
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href').substring(1);
+        smoothScrollToTarget(targetId);
+        closeMobileFullMenu();
+      });
+    });
+
+    desktopLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          const targetId = href.substring(1);
+          smoothScrollToTarget(targetId);
+        }
+      });
+    });
+
+    const contactBtns = document.querySelectorAll('.btn-contact, .mobile-contact-btn, .logo');
+    contactBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const linkElem = btn.closest('a');
+        if (
+          linkElem &&
+          linkElem.getAttribute('href') &&
+          linkElem.getAttribute('href').startsWith('#')
+        ) {
+          e.preventDefault();
+          const targetId = linkElem.getAttribute('href').substring(1);
+          smoothScrollToTarget(targetId);
+          if (menuOpen) closeMobileFullMenu();
+        } else if (
+          btn.classList.contains('btn-contact') ||
+          btn.classList.contains('mobile-contact-btn')
+        ) {
+          e.preventDefault();
+          smoothScrollToTarget('contact');
+          if (menuOpen) closeMobileFullMenu();
+        } else if (btn.classList.contains('logo')) {
+          e.preventDefault();
+          smoothScrollToTarget('home');
+          if (menuOpen) closeMobileFullMenu();
+        }
+      });
+    });
+
+    if (mobileMenu) {
+      mobileMenu.addEventListener('click', (e) => {
+        if (e.target === mobileMenu) {
+          closeMobileFullMenu();
+        }
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && menuOpen) {
+        closeMobileFullMenu();
+      }
+    });
+
+    updateScrollProgress();
+    updateActiveSection();
+
+    if (window.location.hash) {
+      setTimeout(() => {
+        const hashId = window.location.hash.substring(1);
+        if (document.getElementById(hashId)) {
+          smoothScrollToTarget(hashId);
+        }
+      }, 100);
+    }
+  })();
+</script>
