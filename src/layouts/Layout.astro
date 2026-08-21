@@ -1,5 +1,5 @@
 ---
-import BackToTop from '../components/BackToTop.astro';
+import BackToTop from '@/components/BackToTop.astro';
 interface Props {
   title: string;
   description?: string;
@@ -15,18 +15,19 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description || 'Lyon City - Club de Fútbol Amateur'} />
     <title>{title} | Lyon City</title>
-    <meta property="og:title" content="Club de Futbol Amateur" />
+    <meta property="og:title" content={title} />
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
       content="Club de Fútbol Amateur con pasión, disciplina y excelencia deportiva."
     />
-    <meta property="og:image" content="https://www.liga-s-argentina.com.ar/og.jpg" />
-    <meta property="og:url" content="https://www.liga-s-argentina.com.ar/og.jpg" />
+    <meta property="og:image" content="https://lyon-city.vercel.app/og.jpg" />
+    <meta property="og:url" content="https://lyon-city.vercel.app/og.jpg" />
     <meta property="og:site_name" content="Club de Fútbol Amateur - Lyon City" />
     <meta property="og:locale" content="es_ES" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
